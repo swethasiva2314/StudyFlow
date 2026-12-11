@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow | Student Planner</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-icon">✦</span><span>studyflow</span></div>
+      <p class="side-label">WORKSPACE</p>
+      <a class="nav active" href="/">▦ &nbsp; My Tasks</a>
+      <div class="side-note">
+        <div class="note-icon">☼</div>
+        <strong>Small steps add up.</strong>
+        <p>Keep your work organised and make room for your best ideas.</p>
+      </div>
+      <div class="side-footer">STUDENT PLANNER · LOCAL DEMO</div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR PERSONAL WORKSPACE</p><h1>Good things take focus<span>.</span></h1></div>
+        <div class="today" id="today"></div>
+      </header>
+
+      <section class="welcome">
+        <div><p class="eyebrow light">STAY ON TRACK</p><h2>One task at a time.</h2><p>Plan your assignments, track progress and stay ahead of deadlines.</p></div>
+        <div class="welcome-mark">✳</div>
+      </section>
+
+      <section class="stats">
+        <article class="stat"><span>Total tasks</span><strong id="totalCount">0</strong><small>Everything on your list</small></article>
+        <article class="stat"><span>In progress</span><strong id="progressCount">0</strong><small>Work currently moving</small></article>
+        <article class="stat"><span>Completed</span><strong id="doneCount">0</strong><small>Look at you go!</small></article>
+      </section>
+
+      <section class="task-section">
+        <div class="section-head"><div><p class="eyebrow">YOUR LIST</p><h2>Tasks & assignments</h2></div><button class="primary" id="openForm">＋ Add a task</button></div>
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="Search tasks or subjects...">
+          <select id="filter"><option value="All">All tasks</option><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+        </div>
+        <div id="taskList" class="task-list"></div>
+        <p id="empty" class="empty" hidden>No tasks found. Add a task to get started!</p>
+      </section>
+      <footer>Made for focused days. <span>StudyFlow</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal" hidden>
+    <form class="modal" id="taskForm">
+      <button type="button" class="close" id="closeForm">×</button>
+      <p class="eyebrow">NEW ITEM</p><h2>Add a task</h2>
+      <label>Task title<input name="title" required maxlength="100" placeholder="e.g. Finish lab record"></label>
+      <label>Subject / category<input name="subject" required maxlength="60" placeholder="e.g. Python Programming"></label>
+      <div class="form-row">
+        <label>Due date<input name="due_date" type="date"></label>
+        <label>Priority<select name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+      </div>
+      <button class="primary submit" type="submit">Save task</button>
+      <p id="formError" class="error"></p>
+    </form>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
